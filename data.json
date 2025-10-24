@@ -1,0 +1,12 @@
+{
+  "siteTitle": "Example Casino (Demo)",
+  "tagline": "Fair play, cryptocurrency friendly",
+  "heroSubtitle": "Play responsibly. Demo site — not real money.",
+  "ctaText": "Get Started",
+  "features": [
+    {"title":"Provably Fair", "desc":"Smart-contract audits and public results"},
+    {"title":"Instant Deposits", "desc":"Multiple crypto options"},
+    {"title":"24/7 Support", "desc":"Live support and quick response"}
+  ],
+  "footerText": "© 2025 Example Company. This is a demo site for learning only."
+}

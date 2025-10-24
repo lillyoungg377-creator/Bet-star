@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo Casino</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div id="brand" class="brand">
+        <img src="logo.png" alt="logo" id="logo" style="height:40px;">
+        <h1 id="siteTitle">Loading…</h1>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#play">Play</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <h2 id="tagline">Loading…</h2>
+        <p id="heroSubtitle">Loading…</p>
+        <a id="cta" class="btn" href="#play">Loading…</a>
+      </div>
+      <div>
+        <img src="hero.png" alt="hero" style="max-width: 320px;">
+      </div>
+    </section>
+
+    <section id="features" class="container features">
+      <!-- features injected here -->
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p id="footerText">Loading…</p>
+  </footer>
+
+<script>
+async function loadData(){
+  const res = await fetch('data.json');
+  const data = await res.json();
+  document.getElementById('siteTitle').textContent = data.siteTitle;
+  document.getElementById('tagline').textContent = data.tagline;
+  document.getElementById('heroSubtitle').textContent = data.heroSubtitle;
+  document.getElementById('cta').textContent = data.ctaText;
+  document.getElementById('footerText').textContent = data.footerText;
+
+  const fdiv = document.getElementById('features');
+  fdiv.innerHTML = '<h3>Key Features</h3>';
+  const ul = document.createElement('div');
+  ul.className = 'feature-grid';
+  data.features.forEach(f=>{
+    const card = document.createElement('div');
+    card.className = 'feature-card';
+    card.innerHTML = `<h4>${f.title}</h4><p>${f.desc}</p>`;
+    ul.appendChild(card);
+  });
+  fdiv.appendChild(ul);
+}
+loadData();
+</script>
+</body>
+</html>
